@@ -85,6 +85,13 @@
                 </span>
 
                 <span class="link-block">
+                  <a href="#datasets" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-download"></i></span>
+                    <span>Data</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
                   <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
@@ -116,6 +123,40 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <!-- Dataset downloads: R3-5 -->
+  <section class="section" id="datasets">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">Dataset Downloads</h2>
+      <h3 class="title is-4">SumMe and TVSum</h3>
+      <p>Download the preprocessed HDF5 files directly and place each file in the corresponding annotations folder.</p>
+      <div class="table-container">
+        <table class="table is-fullwidth">
+          <thead><tr><th>Dataset</th><th>Download</th><th>Save to</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>SumMe</td>
+              <td><a href="https://github.com/smokingalice/TFSUM/releases/download/datasets-v1/eccv16_dataset_summe_google_pool5.h5">Download H5 (35.4 MiB)</a></td>
+              <td><code>datasets/SumMe/annotations/</code></td>
+            </tr>
+            <tr>
+              <td>TVSum</td>
+              <td><a href="https://github.com/smokingalice/TFSUM/releases/download/datasets-v1/eccv16_dataset_tvsum_google_pool5.h5">Download H5 (119.3 MiB)</a></td>
+              <td><code>datasets/TVSum/annotations/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://github.com/smokingalice/TFSUM/releases/download/datasets-v1/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
+        <a href="https://github.com/smokingalice/TFSUM#datasets">Dataset preparation instructions</a></p>
+      <h3 class="title is-4">QFVS and VideoXum</h3>
+      <ul>
+        <li><strong>QFVS:</strong> <a href="https://drive.google.com/drive/folders/18RpOVDrroY2gZ82ISObjAwWZz-i84XhD">Annotations and query summaries (UniVTG mirror)</a> &middot;
+          <a href="https://vision.cs.utexas.edu/projects/egocentric_data/UT_Egocentric_Dataset.html">Source videos (UT Egocentric)</a>.</li>
+        <li><strong>VideoXum:</strong> <a href="https://huggingface.co/datasets/jylins/videoxum/tree/main">Official annotations</a> &middot;
+          <a href="https://huggingface.co/datasets/Leyo/ActivityNet_Captions/tree/main">Source videos (ActivityNet Captions)</a>.</li>
+      </ul>
     </div>
   </section>
   <section class="paperline">
