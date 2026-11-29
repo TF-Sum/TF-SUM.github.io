@@ -48,7 +48,7 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">TF-SUM: Task-Specific Training-Free Video Summarization via Language-centric Reasoning</h1>
-            
+
             <div class="is-size-5 publication-authors">
               <span class="author-block">Qun Li,</span>
               <span class="author-block">Feihong Wu,</span>
@@ -94,3 +94,159 @@
                 <span class="link-block">
                   <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+
+              Conventional video summarization relies heavily on annotated datasets, limiting generalization. TF-SUM uses pretrained large vision-language models (LVLMs) and large language models (LLMs) without task-specific training or fine-tuning. It generates frame-level captions, refines them by video-wide semantic matching, and uses hierarchical language reasoning to estimate frame- and segment-level importance. Cross-modal similarity then refines the importance scores. TF-SUM achieves F<sub>1</sub> scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum, respectively.
+
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Dataset downloads: R3-5 -->
+  <section class="section" id="datasets">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">Dataset Downloads</h2>
+      <h3 class="title is-4">SumMe and TVSum</h3>
+      <p>Download the preprocessed HDF5 files directly and place each file in the corresponding annotations folder.</p>
+      <div class="table-container">
+        <table class="table is-fullwidth">
+          <thead><tr><th>Dataset</th><th>Download</th><th>Save to</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>SumMe</td>
+              <td><a href="https://github.com/smokingalice/TFSUM/releases/download/datasets-v1/eccv16_dataset_summe_google_pool5.h5">Download H5 (35.4 MiB)</a></td>
+              <td><code>datasets/SumMe/annotations/</code></td>
+            </tr>
+            <tr>
+              <td>TVSum</td>
+              <td><a href="https://github.com/smokingalice/TFSUM/releases/download/datasets-v1/eccv16_dataset_tvsum_google_pool5.h5">Download H5 (119.3 MiB)</a></td>
+              <td><code>datasets/TVSum/annotations/</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://github.com/smokingalice/TFSUM/releases/download/datasets-v1/SHA256SUMS.txt">SHA-256 checksums</a> &middot;
+        <a href="https://github.com/smokingalice/TFSUM#datasets">Dataset preparation instructions</a></p>
+      <h3 class="title is-4">QFVS and VideoXum</h3>
+      <ul>
+        <li><strong>QFVS:</strong> <a href="https://drive.google.com/drive/folders/18RpOVDrroY2gZ82ISObjAwWZz-i84XhD">Annotations and query summaries (UniVTG mirror)</a> &middot;
+          <a href="https://vision.cs.utexas.edu/projects/egocentric_data/UT_Egocentric_Dataset.html">Source videos (UT Egocentric)</a>.</li>
+        <li><strong>VideoXum:</strong> <a href="https://huggingface.co/datasets/jylins/videoxum/tree/main">Official annotations</a> &middot;
+          <a href="https://huggingface.co/datasets/Leyo/ActivityNet_Captions/tree/main">Source videos (ActivityNet Captions)</a>.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="paperline">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Pipeline</h2>
+
+        <div class="item has-text-centered">
+          <figure class="image is-inline-block">
+            <img src="static/images/figure2.png" alt="MY ALT TEXT"
+              style="max-width: 1200px; width: 100%; height: auto;" />
+          </figure>
+
+          <h2 class="subtitle">
+
+          </h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  </section>
+
+
+
+  <section class="hero is-small">
+    <div class="hero-body">
+
+    </div>
+  </section>
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div id="results-carousel" class="carousel results-carousel">
+
+          <div class="hero-body">
+            <h2 class="title is-3 has-text-centered" has-text-centered>Visualization</h2>
+            <div class="item">
+              <img src="static/images/figure3.png" alt="MY ALT TEXT" />
+              <h2 class="subtitle has-text-centered">
+                The "Introduction to motorcycle stunts" in the TVSum .
+              </h2>
+            </div>
+          </div>
+
+          <div class="item">
+            <img src="static/images/figure7.png" alt="MY ALT TEXT" />
+            <h2 class="subtitle has-text-centered">
+              The "Bike Lifestyle Montage" in the TVSum .
+            </h2>
+          </div>
+          <div class="item">
+            <img src="static/images/figure9.png" alt="MY ALT TEXT" />
+            <h2 class="subtitle has-text-centered">
+              The "Playing Ball" in the SumMe .
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Ablation Study</h2>
+        <div id="ablation-carousel" class="carousel results-carousel">
+          <div class="item">
+            <img src="static/images/figure5.png" alt="BLIP-2 variants" />
+            <h2 class="subtitle has-text-centered"></h2>
+          </div>
+          <div class="item">
+            <img src="static/images/figure6.png" alt="Effect of k" />
+            <h2 class="subtitle has-text-centered"></h2>
+          </div>
+          <div class="item">
+            <img src="static/images/figure8.png" alt="Effect of lambda" />
+            <h2 class="subtitle has-text-centered"></h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>BibTex Code Here</code></pre>
+    </div>
+  </section>
+  </body>
+
+</html>
