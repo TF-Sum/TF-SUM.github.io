@@ -20,7 +20,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-  <title>TF-SUM: Task-Specific Training-Free Video Summarization via Language-centric Reasoning</title>
+  <title>TF-SUM: Training-free Video Summarization via Language-centric Reasoning</title>
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
@@ -47,8 +47,8 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">TF-SUM: Task-Specific Training-Free Video Summarization via Language-centric Reasoning</h1>
-
+            <h1 class="title is-1 publication-title">TF-SUM: Training-free Video Summarization via Language-centric Reasoning</h1>
+            
             <div class="is-size-5 publication-authors">
               <span class="author-block">Qun Li,</span>
               <span class="author-block">Feihong Wu,</span>
@@ -117,7 +117,7 @@
           <div class="content has-text-justified">
             <p>
 
-              Conventional video summarization relies heavily on annotated datasets, limiting generalization. TF-SUM uses pretrained large vision-language models (LVLMs) and large language models (LLMs) without task-specific training or fine-tuning. It generates frame-level captions, refines them by video-wide semantic matching, and uses hierarchical language reasoning to estimate frame- and segment-level importance. Cross-modal similarity then refines the importance scores. TF-SUM achieves F<sub>1</sub> scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum, respectively.
+              Conventional video summarization relies heavily on annotated datasets, limiting generalization. To address this, we propose TF-SUM, a training-free framework that harnesses the reasoning power of LVLMs and LLMs. Instead of task-specific training, TF-SUM generates frame-level descriptions via LVLMs and performs hierarchical importance inference purely in the language space. Extensive experiments on four benchmarks show that TF-SUM matches or outperforms state-of-the-art methods without using a single training sample.
 
             </p>
           </div>
