@@ -117,7 +117,6 @@
           <div class="content has-text-justified">
             <p>
 
-              Video summarization aims to condense long and unstructured videos into concise representations that preserve the most salient content. However, existing training-based approaches often rely heavily on manually annotated datasets and struggle to generalize across diverse video domains, limiting their scalability and adaptability. To address these challenges, this paper proposes TF-SUM, a novel task-specific training-free video summarization framework that fully exploits the reasoning capabilities of pre-trained Large Vision&ndash;Language Models (LVLMs) and Large Language Models (LLMs) in generic video summarization tasks. Unlike conventional methods, TF-SUM requires no task-specific training or supervision. It leverages LVLMs to generate frame-level textual representations and employs LLMs to perform hierarchical semantic reasoning and importance inference purely in the language space. Further, it refines importance distributions through cross-modal visual similarity. Extensive experiments on four public benchmarks show that TF-SUM achieves F<sub>1</sub>-scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum.
               Video summarization aims to condense long and unstructured videos into concise representations that preserve the most salient content. However, existing training-based approaches often rely heavily on manually annotated datasets and struggle to generalize across diverse video domains, limiting their scalability and adaptability. To address these challenges, this paper proposes TF-SUM, a novel task-specific training-free video summarization framework that fully exploits the reasoning capabilities of pre-trained Large Vision&ndash;Language Models (LVLMs) and Large Language Models (LLMs) in generic video summarization tasks. Unlike conventional methods, TF-SUM requires no task-specific training or supervision. It leverages LVLMs to generate frame-level textual representations and employs LLMs to perform hierarchical semantic reasoning and importance inference purely in the language space. Further, it refines importance distributions through cross-modal visual similarity. Extensive experiments on four public benchmarks show that TF-SUM achieves F<sub>1</sub>-scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum, respectively.
 
             </p>
@@ -167,12 +166,11 @@
 
         <div class="item has-text-centered">
           <figure class="image is-inline-block" style="width: 100%; max-width: 1200px;">
-            <object data="static/images/figure2.pdf#view=Fit&amp;toolbar=0" type="application/pdf"
-              aria-label="TF-SUM pipeline diagram" style="display: block; width: 100%; aspect-ratio: 704 / 383;">
-              <a href="static/images/figure2.pdf">Open the pipeline diagram (PDF)</a>
-            </object>
             <img src="static/images/figure10.png" alt="TF-SUM pipeline diagram"
               style="width: 100%; height: auto;" />
+            <canvas id="pipeline-figure" role="img" aria-label="TF-SUM pipeline diagram"
+              style="width: 100%; height: auto; vertical-align: top;" hidden></canvas>
+            <a id="pipeline-pdf" href="static/images/figure2.pdf">Open pipeline figure (PDF)</a>
           </figure>
 
           <h2 class="subtitle">
@@ -252,6 +250,39 @@
       <pre><code>BibTex Code Here</code></pre>
     </div>
   </section>
+  <script type="module">
+    import { getDocument, GlobalWorkerOptions } from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.624/pdf.min.mjs';
+
+    GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.624/pdf.worker.min.mjs';
+
+    const canvas = document.getElementById('pipeline-figure');
+    const pdfLink = document.getElementById('pipeline-pdf');
+
+    try {
+      const pdf = await getDocument(pdfLink.href).promise;
+      const page = await pdf.getPage(1);
+      const fullPage = page.getViewport({ scale: 1 });
+
+      // Trim the white margin in figure2.pdf (points).
+      const margin = { top: 4, right: 4, bottom: 5, left: 4 };
+      const width = fullPage.width - margin.left - margin.right;
+      const height = fullPage.height - margin.top - margin.bottom;
+      const scale = 1200 * Math.max(2, window.devicePixelRatio) / width;
+      const viewport = page.getViewport({
+        scale,
+        offsetX: -margin.left * scale,
+        offsetY: -margin.top * scale
+      });
+
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      await page.render({ canvas, viewport }).promise;
+      canvas.hidden = false;
+      pdfLink.hidden = true;
+    } catch (error) {
+      console.warn('Could not display the pipeline PDF.', error);
+    }
+  </script>
   </body>
 
 </html>
