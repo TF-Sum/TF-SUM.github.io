@@ -117,7 +117,7 @@
           <div class="content has-text-justified">
             <p>
 
-              Conventional video summarization relies heavily on annotated datasets, limiting generalization. TF-SUM uses pretrained large vision-language models (LVLMs) and large language models (LLMs) without task-specific training or fine-tuning. It generates frame-level captions, refines them by video-wide semantic matching, and uses hierarchical language reasoning to estimate frame- and segment-level importance. Cross-modal similarity then refines the importance scores. TF-SUM achieves F<sub>1</sub> scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum, respectively.
+              Video summarization aims to condense long and unstructured videos into concise representations that preserve the most salient content. However, existing training-based approaches often rely heavily on manually annotated datasets and struggle to generalize across diverse video domains, limiting their scalability and adaptability. To address these challenges, this paper proposes TF-SUM, a novel task-specific training-free video summarization framework that fully exploits the reasoning capabilities of pre-trained Large Vision&ndash;Language Models (LVLMs) and Large Language Models (LLMs) in generic video summarization tasks. Unlike conventional methods, TF-SUM requires no task-specific training or supervision. It leverages LVLMs to generate frame-level textual representations and employs LLMs to perform hierarchical semantic reasoning and importance inference purely in the language space. Further, it refines importance distributions through cross-modal visual similarity. Extensive experiments on four public benchmarks show that TF-SUM achieves F<sub>1</sub>-scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum.
 
             </p>
           </div>
@@ -165,9 +165,11 @@
         <h2 class="title is-3 has-text-centered">Pipeline</h2>
 
         <div class="item has-text-centered">
-          <figure class="image is-inline-block">
-            <img src="static/images/figure2.png" alt="MY ALT TEXT"
-              style="max-width: 1200px; width: 100%; height: auto;" />
+          <figure class="image is-inline-block" style="width: 100%; max-width: 1200px;">
+            <object data="static/images/figure2.pdf#view=Fit&amp;toolbar=0" type="application/pdf"
+              aria-label="TF-SUM pipeline diagram" style="display: block; width: 100%; aspect-ratio: 704 / 383;">
+              <a href="static/images/figure2.pdf">Open the pipeline diagram (PDF)</a>
+            </object>
           </figure>
 
           <h2 class="subtitle">
