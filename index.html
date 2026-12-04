@@ -30,6 +30,25 @@
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <style>
+    .pipeline-diagram {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pipeline-diagram canvas:not([hidden]),
+    .results-carousel .item > img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .pipeline-diagram canvas {
+      width: 100%;
+    }
+  </style>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
@@ -116,9 +135,7 @@
           <h2 class="title is-3 has-text-centered">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-
               Video summarization aims to condense long and unstructured videos into concise representations that preserve the most salient content. However, existing training-based approaches often rely heavily on manually annotated datasets and struggle to generalize across diverse video domains, limiting their scalability and adaptability. To address these challenges, this paper proposes TF-SUM, a novel task-specific training-free video summarization framework that fully exploits the reasoning capabilities of pre-trained Large Vision&ndash;Language Models (LVLMs) and Large Language Models (LLMs) in generic video summarization tasks. Unlike conventional methods, TF-SUM requires no task-specific training or supervision. It leverages LVLMs to generate frame-level textual representations and employs LLMs to perform hierarchical semantic reasoning and importance inference purely in the language space. Further, it refines importance distributions through cross-modal visual similarity. Extensive experiments on four public benchmarks show that TF-SUM achieves F<sub>1</sub>-scores of 44.3%, 58.8%, 48.65%, and 22.1% on SumMe, TVSum, QFVS, and VideoXum, respectively.
-
             </p>
           </div>
         </div>
@@ -164,33 +181,13 @@
       <div class="container">
         <h2 class="title is-3 has-text-centered">Pipeline</h2>
 
-        <div class="item has-text-centered">
-          <figure class="image is-inline-block" style="width: 100%; max-width: 1200px;">
-            <img src="static/images/figure10.png" alt="TF-SUM pipeline diagram"
-              style="width: 100%; height: auto;" />
-            <canvas id="pipeline-figure" role="img" aria-label="TF-SUM pipeline diagram"
-              style="width: 100%; height: auto; vertical-align: top;" hidden></canvas>
-            <a id="pipeline-pdf" href="static/images/figure2.pdf">Open pipeline figure (PDF)</a>
-          </figure>
-
-          <h2 class="subtitle">
-
-          </h2>
-        </div>
+        <figure class="image pipeline-diagram">
+          <canvas id="pipeline-figure" role="img" aria-label="TF-SUM pipeline diagram" hidden></canvas>
+        </figure>
       </div>
     </div>
   </section>
 
-
-  </section>
-
-
-
-  <section class="hero is-small">
-    <div class="hero-body">
-
-    </div>
-  </section>
   <section class="hero is-small">
     <div class="hero-body">
       <div class="container">
@@ -256,10 +253,10 @@
     GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.624/pdf.worker.min.mjs';
 
     const canvas = document.getElementById('pipeline-figure');
-    const pdfLink = document.getElementById('pipeline-pdf');
+    const pdfUrl = new URL('static/images/figure2.pdf', document.baseURI);
 
     try {
-      const pdf = await getDocument(pdfLink.href).promise;
+      const pdf = await getDocument(pdfUrl).promise;
       const page = await pdf.getPage(1);
       const fullPage = page.getViewport({ scale: 1 });
 
@@ -278,7 +275,6 @@
       canvas.height = Math.round(height * scale);
       await page.render({ canvas, viewport }).promise;
       canvas.hidden = false;
-      pdfLink.hidden = true;
     } catch (error) {
       console.warn('Could not display the pipeline PDF.', error);
     }
